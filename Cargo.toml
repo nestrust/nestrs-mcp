@@ -1,0 +1,19 @@
+[package]
+name = "nestrs-nest-mcp"
+version = "0.1.1"
+edition = "2024"
+rust-version = "1.90"
+license = "MIT"
+repository = "https://github.com/nestrust/nestrs-mcp"
+description = "Model Context Protocol servers for Nest Rust"
+
+[lib]
+name = "nest_mcp"
+path = "index.rs"
+
+[dependencies]
+axum = "0.8"
+nest-core = { package = "nestrs-nest", path = "../nestrs-nest/packages/core", version = "0.2.0" }
+rmcp = { version = "0.8.5", features = ["transport-io", "transport-streamable-http-server"] }
+tokio = { version = "1", features = ["net", "rt", "sync", "time"] }
+tokio-util = { version = "0.7", features = ["rt"] }
